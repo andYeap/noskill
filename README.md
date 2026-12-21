@@ -51,6 +51,7 @@ git clone https://github.com/andYeap/noskill.git && cd noskill && ./install.sh -
 - *(Opsional)* Jika ingin memakai `figcraft-mockup` dari Claude CLI, daftarkan MCP `figcraft` (ubah path root sesuai lokasi proyek kamu):
   ```bash
   claude mcp add --scope user figcraft -- ~/.local/bin/figcraft-cli mcp \
+    --when-closed headless \
     --automation-read-root ~/Projects \
     --automation-write-root ~/Projects \
     --automation-read-root ~/Documents/ArtCraft/Agents/FigCraft \
