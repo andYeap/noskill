@@ -35,6 +35,29 @@ Opsi tambahan pada `install.sh`:
 
 > **Catatan:** Jika memakai metode 1 (`npx skills add`), aturan `rules/AGENTS.md` tidak ikut aktif otomatis sebagai plugin. Untuk mengaktifkannya di Antigravity, salin `rules/AGENTS.md` ke plugin lokal atau gunakan metode 2 atau 3.
 
+### 4. Instalasi di Claude CLI (Claude Code)
+
+```bash
+git clone https://github.com/andYeap/noskill.git && cd noskill && ./install.sh --claude
+```
+
+- Memasang 45 skill ke `~/.claude/skills` dan menyalin (atau menambahkan tanpa menimpa) `rules/AGENTS.md` ke `~/.claude/CLAUDE.md`.
+- Untuk memasang di **Antigravity sekaligus Claude CLI**: `./install.sh --all`.
+- Alternatif lewat `npx skills`:
+  ```bash
+  npx skills add andYeap/noskill -g -a claude-code -y
+  cp rules/AGENTS.md ~/.claude/CLAUDE.md
+  ```
+- *(Opsional)* Jika ingin memakai `figcraft-mockup` dari Claude CLI, daftarkan MCP `figcraft` (ubah path root sesuai lokasi proyek kamu):
+  ```bash
+  claude mcp add --scope user figcraft -- ~/.local/bin/figcraft-cli mcp \
+    --automation-read-root ~/Projects \
+    --automation-write-root ~/Projects \
+    --automation-read-root ~/Documents/ArtCraft/Agents/FigCraft \
+    --automation-write-root ~/Documents/ArtCraft/Agents/FigCraft \
+    --timeout 300
+  ```
+
 ## Alur Kerja End-to-End
 
 Urutan yang disarankan saat membangun aplikasi atau fitur dari nol:
@@ -55,6 +78,7 @@ Catatan integrasi antar skill:
 - `design-brief` memanggil `ui-ux-pro-max/scripts/search.py` secara otomatis (**wajib bersyarat**) saat palet hex + font pairing final belum diberikan user, atau saat target stack didukung (misalnya `jetpack-compose`, `flutter`, `react-native`, `nextjs`, `react`, `vue`, `svelte`, `html-tailwind`, `shadcn`).
 - `figcraft-mockup` membutuhkan desktop FigCraft atau `figcraft-cli` (dengan MCP `figcraft` aktif). Pada Linux Wayland/Hyprland dengan GPU hybrid Intel/NVIDIA, lihat bagian wrapper Mesa OpenGL di `skills/figcraft-mockup/FIGCRAFT-CRAFT.md`.
 - `find-docs` memakai CLI `npx ctx7@latest` (Context7) untuk mengambil dokumentasi library terkini.
+- Untuk **pindah agent atau lanjut di sesi baru** (misalnya saat kuota limit), gunakan **`handoff`** (merangkum sesi ke file `/tmp/...` untuk dibuka di Antigravity, Claude CLI, atau agent lain) atau **`claude-handoff`** (otomatis menjalankan background agent `claude --bg` dengan ringkasan sesi tersebut).
 
 ## Daftar Lengkap 45 Skill
 
